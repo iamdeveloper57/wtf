@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WTF – Visual Rebuild (Responsive)</title>
+
+    <style>
+      @font-face {
+        font-family: "WTF";
+        src: url("wfont_e25b9f_233f9a9aefee4b74ac68314403b92938.woff2")
+            format("woff2"),
+          url("wfont_e25b9f_233f9a9aefee4b74ac68314403b92938.woff")
+            format("woff");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        overflow-x: hidden;
+        overflow-y: scroll;
+        font-family: "WTF", Arial, Helvetica, sans-serif;
+        background-color: #fcfbf5;
+        /* background-image:
+    linear-gradient(#eae6d8 1px, transparent 1px),
+    linear-gradient(90deg, #eae6d8 1px, transparent 1px); */
+        background-size: 40px 40px;
+        background-image: url("bg\ lines.avif");
+        background-position: center;
+        /* background-repeat: no-repeat; */
+        background-size: contain;
+        color: #000;
+      }
+
+      /* ================= NAVBAR ================= */
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 30px;
+        border-bottom: 2px solid #000;
+        /* background:#fffdf2; */
+        background-color: rgb(255, 255, 246);
+      }
+
+      .logo {
+        font-weight: 900;
+        font-size: 28px;
+      }
+
+      .nav-center {
+        display: flex;
+        gap: 40px;
+      }
+
+      .nav-center a {
+        text-decoration: none;
+        font-weight: 900;
+        font-size: 14px;
+        color: #000;
+      }
+
+      .contact-btn {
+        background: #f4a300;
+        padding: 10px 20px;
+        border-radius: 999px;
+        font-weight: 900;
+        border: 1px solid #000;
+        text-decoration: none;
+        color: #000;
+      }
+
+      /* ================= HERO ================= */
+      .hero {
+        position: relative;
+        min-height: calc(100vh - 80px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 40px 20px;
+      }
+
+      .hero-content h1 {
+        font-size: 26px;
+        font-weight: 900;
+      }
+
+      .center-logo {
+        width: 230px;
+        height: 230px;
+        /* background: #f4a300; */
+        /* border-radius: 50%; */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 23px auto;
+        /* border: 3.5px solid #000; */
+      }
+
+      /* ================= FLOATING ICONS ================= */
+      .icon {
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        background: #f4a300;
+        border-radius: 50%;
+        /* border:2px solid #000; */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+      }
+      .icon img {
+        height: 100px;
+        width: 200px;
+      }
+      .icon.podcast {
+        top: 90px;
+        left: 80px;
+      }
+      .icon.merch {
+        top: 90px;
+        right: 80px;
+      }
+      .icon.fund {
+        bottom: 100px;
+        left: 160px;
+      }
+
+      .cloud {
+        position: absolute;
+      }
+
+      .cloud.left {
+        bottom: 60px;
+        left: 80px;
+      }
+      .cloud.right {
+        bottom: 70px;
+        right: 90px;
+      }
+
+      .footer-label {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #fff;
+        padding: 6px 16px;
+        border-radius: 999px;
+        border: 2px solid #000;
+        font-size: 13px;
+      }
+
+      /* ================= RESPONSIVE ================= */
+      @media (max-width: 900px) {
+        .icon {
+          width: 110px;
+          height: 110px;
+        }
+
+        .icon.podcast {
+          top: 120px;
+          left: 20px;
+        }
+        .icon.merch {
+          top: 120px;
+          right: 20px;
+        }
+        .icon.fund {
+          bottom: 140px;
+          left: 40px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        header {
+          padding: 13px 17px;
+        }
+
+        .nav-center {
+          gap: 16px;
+        }
+
+        .logo {
+          font-size: 22px;
+        }
+
+        .nav-center a {
+          font-size: 12px;
+        }
+
+        .contact-btn {
+          padding: 8px 14px;
+          font-size: 12px;
+        }
+
+        .hero {
+          padding-top: 60px;
+        }
+
+        .hero-content h1 {
+          font-size: 20px;
+        }
+
+        .center-logo {
+          width: 180px;
+          height: 180px;
+        }
+
+        .icon {
+          width: 90px;
+          height: 90px;
+          font-size: 12px;
+        }
+        .svg {
+          position: absolute;
+          top: 25px;
+          right: 70px;
+          scale: 0.7;
+          animation: updown 4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+        .svg1 {
+          position: absolute;
+          top: 280px;
+          left: 20px;
+          scale: 0.9;
+          animation: updown1 4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+        .svg2 {
+          position: absolute;
+          top: 340px;
+          right: 20px;
+          animation: updown1 4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+        @keyframes updown1 {
+          0% {
+            top: 400px;
+          }
+          50% {
+            top: 350px;
+          }
+          100% {
+            top: 400px;
+          }
+        }
+        @keyframes updown {
+          0% {
+            top: 90px;
+          }
+          50% {
+            top: 25px;
+          }
+          100% {
+            top: 90px;
+          }
+        }
+        .icon.podcast {
+          top: 80px;
+          left: -15px;
+          animation: 4s leftright cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+        /* animation for the circle */
+        @keyframes leftright {
+          0% {
+            left: 18px;
+          }
+          50% {
+            left: -20px;
+          }
+          100% {
+            left: 18px;
+          }
+        }
+        .icon.merch,
+        .podcast-cloud {
+          top: 160px;
+          right: 10px;
+          animation: 4s rightleft cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+        @keyframes rightleft {
+          0% {
+            right: -20px;
+          }
+          50% {
+            right: 18px;
+          }
+          100% {
+            right: -20px;
+          }
+        }
+        .icon.fund {
+          bottom: 120px;
+          left: 20px;
+          animation: 4s leftright cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+
+        .cloud.left {
+          bottom: 95px;
+          left: 20px;
+          animation: 4s leftright cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+        .cloud.right {
+          bottom: 60px;
+          right: 20px;
+          animation: 4s rightleft cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+      }
+
+      .nav-center {
+        gap: 20px;
+      }
+
+      .contact-btn {
+        padding: 8px 16px;
+      }
+
+      .hero-content h1 {
+        font-size: 25px;
+        font-weight: 800;
+        font-family: "WTF", "Ganiser Regular", sans-serif;
+      }
+
+      .center-logo {
+        width: 220px;
+        height: 220px;
+      }
+.about{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.about-text{
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ text-align: center;
+}
+      /* cloud */
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">WTF</div>
+
+      <nav class="nav-center">
+        <!-- <a href="#">FUND</a>
+    <a href="#">MERCH</a> -->
+      </nav>
+
+      <a href="#" class="contact-btn">CONTACT US</a>
+    </header>
+
+    <section class="hero">
+      <div class="icon podcast">PODCAST</div>
+      <div class="podcast-cloud">
+        <!-- <svg
+        preserveAspectRatio="xMidYMid meet"
+        data-bbox="-0.001 0 120.001 42"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="-0.001 0 120.001 42"
+        height="42"
+        width="120"
+        data-type="color"
+        role="presentation"
+        aria-hidden="true"
+        aria-label=""
+        wixshapeid="4dcc2d_ef6ea3791ba04699bc55367b686f1974.svg"
+      >
+        <g>
+          <path
+            fill="#242136"
+            d="M118.911 42H1.093c-.386 0-.736-.22-.938-.574a1.285 1.285 0 0 1-.03-1.167c.114-.232 11.274-22.56 36.063-12.937C39.007 6.769 52.648-1.177 65.196.139c11.285 1.174 22.167 10.26 22.15 25.5 4.45-2.606 9.012-3.334 13.593-2.167 11.267 2.883 18.6 16.174 18.909 16.735.202.368.202.826.006 1.193-.196.368-.558.6-.949.6h.006ZM3.045 39.62h113.83c-2.379-3.656-8.437-11.795-16.441-13.84-4.58-1.173-9.179-.167-13.658 2.986-.35.246-.795.252-1.151.026a1.224 1.224 0 0 1-.534-1.109c1.026-15.046-9.333-24.055-20.102-25.177-11.778-1.238-24.641 6.52-26.813 26.59a1.19 1.19 0 0 1-.522.876 1 1 0 0 1-.961.09c-20.067-8.538-30.545 4.599-33.648 9.565v-.007Z"
+            data-color="1"
+          ></path>
+        </g>
+      </svg> -->
+      </div>
+      <div class="icon merch">MERCH</div>
+      <div class="merch-cloud">
+        <!-- <svg
+        preserveAspectRatio="xMidYMid meet"
+        data-bbox="-0.001 0 120.001 42"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="-0.001 0 120.001 42"
+        height="42"
+        width="120"
+        data-type="color"
+        role="presentation"
+        aria-hidden="true"
+        aria-label=""
+        wixshapeid="4dcc2d_ef6ea3791ba04699bc55367b686f1974.svg"
+      >
+        <g>
+          <path
+            fill="#242136"
+            d="M118.911 42H1.093c-.386 0-.736-.22-.938-.574a1.285 1.285 0 0 1-.03-1.167c.114-.232 11.274-22.56 36.063-12.937C39.007 6.769 52.648-1.177 65.196.139c11.285 1.174 22.167 10.26 22.15 25.5 4.45-2.606 9.012-3.334 13.593-2.167 11.267 2.883 18.6 16.174 18.909 16.735.202.368.202.826.006 1.193-.196.368-.558.6-.949.6h.006ZM3.045 39.62h113.83c-2.379-3.656-8.437-11.795-16.441-13.84-4.58-1.173-9.179-.167-13.658 2.986-.35.246-.795.252-1.151.026a1.224 1.224 0 0 1-.534-1.109c1.026-15.046-9.333-24.055-20.102-25.177-11.778-1.238-24.641 6.52-26.813 26.59a1.19 1.19 0 0 1-.522.876 1 1 0 0 1-.961.09c-20.067-8.538-30.545 4.599-33.648 9.565v-.007Z"
+            data-color="1"
+          ></path>
+        </g>
+      </svg> -->
+      </div>
+      <div class="icon fund">FUND</div>
+
+      <div class="cloud left">
+        <svg
+          preserveAspectRatio="xMidYMid meet"
+          data-bbox="-0.001 0 120.001 42"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="-0.001 0 120.001 42"
+          height="42"
+          width="120"
+          data-type="color"
+          role="presentation"
+          aria-hidden="true"
+          aria-label=""
+          wixshapeid="4dcc2d_ef6ea3791ba04699bc55367b686f1974.svg"
+        >
+          <g>
+            <path
+              fill="#242136"
+              d="M118.911 42H1.093c-.386 0-.736-.22-.938-.574a1.285 1.285 0 0 1-.03-1.167c.114-.232 11.274-22.56 36.063-12.937C39.007 6.769 52.648-1.177 65.196.139c11.285 1.174 22.167 10.26 22.15 25.5 4.45-2.606 9.012-3.334 13.593-2.167 11.267 2.883 18.6 16.174 18.909 16.735.202.368.202.826.006 1.193-.196.368-.558.6-.949.6h.006ZM3.045 39.62h113.83c-2.379-3.656-8.437-11.795-16.441-13.84-4.58-1.173-9.179-.167-13.658 2.986-.35.246-.795.252-1.151.026a1.224 1.224 0 0 1-.534-1.109c1.026-15.046-9.333-24.055-20.102-25.177-11.778-1.238-24.641 6.52-26.813 26.59a1.19 1.19 0 0 1-.522.876 1 1 0 0 1-.961.09c-20.067-8.538-30.545 4.599-33.648 9.565v-.007Z"
+              data-color="1"
+            ></path>
+          </g>
+        </svg>
+      </div>
+      <div class="cloud right">
+        <svg
+          preserveAspectRatio="xMidYMid meet"
+          data-bbox="-0.001 0 120.001 42"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="-0.001 0 120.001 42"
+          height="42"
+          width="120"
+          data-type="color"
+          role="presentation"
+          aria-hidden="true"
+          aria-label=""
+          wixshapeid="4dcc2d_ef6ea3791ba04699bc55367b686f1974.svg"
+        >
+          <g>
+            <path
+              fill="#242136"
+              d="M118.911 42H1.093c-.386 0-.736-.22-.938-.574a1.285 1.285 0 0 1-.03-1.167c.114-.232 11.274-22.56 36.063-12.937C39.007 6.769 52.648-1.177 65.196.139c11.285 1.174 22.167 10.26 22.15 25.5 4.45-2.606 9.012-3.334 13.593-2.167 11.267 2.883 18.6 16.174 18.909 16.735.202.368.202.826.006 1.193-.196.368-.558.6-.949.6h.006ZM3.045 39.62h113.83c-2.379-3.656-8.437-11.795-16.441-13.84-4.58-1.173-9.179-.167-13.658 2.986-.35.246-.795.252-1.151.026a1.224 1.224 0 0 1-.534-1.109c1.026-15.046-9.333-24.055-20.102-25.177-11.778-1.238-24.641 6.52-26.813 26.59a1.19 1.19 0 0 1-.522.876 1 1 0 0 1-.961.09c-20.067-8.538-30.545 4.599-33.648 9.565v-.007Z"
+              data-color="1"
+            ></path>
+          </g>
+        </svg>
+      </div>
+
+      <div class="svg">
+        <svg style="width: 35px">
+          <path
+            fill="#CD0067"
+            d="M14.373.627C20.968 9.216 25.524 12.246 36 15c-8.589 6.595-11.619 11.151-14.373 21.627C15.032 28.038 10.476 25.008 0 22.254 8.589 15.66 11.619 11.103 14.373.627Z"
+            data-color="1"
+          ></path>
+        </svg>
+      </div>
+      <div class="svg1">
+        <svg style="width: 35px">
+          <path
+            fill="#527F83"
+            d="M14.373.627C20.968 9.216 25.524 12.246 36 15c-8.589 6.595-11.619 11.151-14.373 21.627C15.032 28.038 10.476 25.008 0 22.254 8.589 15.66 11.619 11.103 14.373.627Z"
+            data-color="1"
+          ></path>
+        </svg>
+      </div>
+      <div class="svg2">
+        <svg style="width: 35px">
+          <path
+            fill="#527F83"
+            d="M14.373.627C20.968 9.216 25.524 12.246 36 15c-8.589 6.595-11.619 11.151-14.373 21.627C15.032 28.038 10.476 25.008 0 22.254 8.589 15.66 11.619 11.103 14.373.627Z"
+            data-color="1"
+          ></path>
+        </svg>
+      </div>
+
+      <div class="hero-content">
+        <h1 style="margin-bottom: 16px;">WELCOME</h1>
+        <h1>TO THE WORLD OF</h1>
+
+        <div class="center-logo">
+          <!-- <span>WTF</span> -->
+          <img src="logo.svg" alt="logo" width="100%" />
+        </div>
+      </div>
+
+      <div class="footer-label">all.thingswtf.com</div>
+    </section>
+
+    <section class="about" style="width: 100%; height: 100%">
+      <div><img src="curv.avif" alt="" width="100%" /></div>
+      <div
+        style="
+          width: 100%;
+          height: 71vh;
+          background-color: #548b64;
+          margin-top: -5px;
+          text-align: center;
+        "
+      >
+      <div class="about-text">
+        <h1 style="color: white; padding: 30px 0 10px 0; font-size: 20px;">HOW IT ALL</h1>
+
+          <h1 style="background-color: #f4a300; width: 130px; height: 40px; border-radius: 17px;">BEGAN</h1>
+        </div>
+      </div>
+      <div><img src="curve.avif" alt="" width="100%" /></div>
+    </section>
+  </body>
+</html>
